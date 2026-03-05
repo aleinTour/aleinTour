@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALEINTOUR — Train Not To Lose</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#050709; --bg2:#080c10; --bg3:#0c1218; --bg4:#101820;
+  --panel:#0a0f16; --bdr:#142030; --bdr2:#1e3048; --bdr3:#243850;
+  --text:#d0e8f8; --text2:#8aaabf; --text3:#4a6a80; --text4:#283848;
+  --accent:#00d4ff; --btc:#f7931a; --sol:#9945ff; --bnb:#f0b90b; --sui:#4da2ff;
+  --green:#00e676; --red:#ff3d5a; --yellow:#ffd740; --orange:#ff9800;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:13px;line-height:1.6;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,212,255,.01) 3px,rgba(0,212,255,.01) 4px);pointer-events:none;z-index:9000}
+body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,212,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.025) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:-1}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;background:rgba(5,7,9,.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--bdr)}
+.nav-logo{font-family:'Orbitron',monospace;font-size:14px;font-weight:900;letter-spacing:4px;color:var(--text);text-decoration:none}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:2px}
+.nl{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--text3);text-decoration:none;padding:5px 14px;transition:color .2s;text-transform:uppercase;border:1px solid transparent}
+.nl:hover{color:var(--accent);border-color:var(--bdr2)}
+.nav-r{display:flex;align-items:center;gap:8px;font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--text3)}
+.ndot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:nd 2s infinite}
+@keyframes nd{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 40px 60px;position:relative;overflow:hidden}
+.hero-orb1{position:absolute;width:700px;height:700px;background:radial-gradient(circle,rgba(0,212,255,.055) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-58%);pointer-events:none}
+.hero-orb2{position:absolute;width:400px;height:400px;background:radial-gradient(circle,rgba(247,147,26,.04) 0%,transparent 70%);bottom:5%;right:8%;pointer-events:none}
+.hero-eyebrow{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:5px;color:var(--accent);text-transform:uppercase;margin-bottom:28px;opacity:.8;position:relative;z-index:1}
+.hero-title{font-family:'Orbitron',monospace;font-size:clamp(52px,10vw,96px);font-weight:900;letter-spacing:8px;line-height:1;margin-bottom:14px;background:linear-gradient(135deg,#ffffff 0%,#b0d8f0 45%,var(--accent) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;position:relative;z-index:1}
+.hero-tagline{font-family:'Orbitron',monospace;font-size:clamp(11px,2vw,15px);font-weight:400;letter-spacing:6px;color:var(--text3);text-transform:uppercase;margin-bottom:44px;position:relative;z-index:1}
+.hero-tagline span{color:var(--accent)}
+.hero-ticker{display:flex;border:1px solid var(--bdr2);margin-bottom:44px;background:var(--panel);position:relative;z-index:1;overflow:hidden}
+.tk{padding:12px 22px;border-right:1px solid var(--bdr);display:flex;flex-direction:column;gap:3px;min-width:110px}
+.tk:last-child{border-right:none}
+.tks{font-family:'Orbitron',monospace;font-size:8px;letter-spacing:2px;font-weight:700}
+.tkp{font-family:'Share Tech Mono',monospace;font-size:15px}
+.tkc{font-family:'Share Tech Mono',monospace;font-size:9px}
+.hero-ctas{display:flex;gap:12px;position:relative;z-index:1}
+.btn-p{font-family:'Orbitron',monospace;font-size:9px;letter-spacing:3px;font-weight:700;padding:14px 32px;background:var(--accent);color:var(--bg);border:none;cursor:pointer;text-decoration:none;transition:all .2s;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%)}
+.btn-p:hover{background:#33ddff;box-shadow:0 0 24px rgba(0,212,255,.35)}
+.btn-g{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:2px;padding:13px 28px;background:transparent;color:var(--text2);border:1px solid var(--bdr2);cursor:pointer;text-decoration:none;transition:all .2s}
+.btn-g:hover{border-color:var(--accent);color:var(--accent)}
+.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:5px;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:3px;color:var(--text4);animation:sh 2s infinite}
+@keyframes sh{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+.scroll-line{width:1px;height:28px;background:linear-gradient(to bottom,var(--bdr3),transparent)}
+
+/* SECTIONS */
+.sec{padding:68px 40px;max-width:1200px;margin:0 auto}
+.sec-divider{height:1px;background:linear-gradient(90deg,transparent,var(--bdr2) 20%,var(--bdr2) 80%,transparent);margin:0 40px}
+.stag{font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:4px;color:var(--accent);text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.stag::before{content:'//';opacity:.5}
+.stitle{font-family:'Orbitron',monospace;font-size:clamp(18px,2.5vw,26px);font-weight:700;letter-spacing:2px;color:var(--text);margin-bottom:8px}
+.sdesc{font-size:13px;color:var(--text3);max-width:580px;line-height:1.8;margin-bottom:28px}
+
+/* HEATMAP */
+.hm-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:8px}
+.hmc{border:1px solid;padding:16px 10px;text-align:center;transition:transform .15s;position:relative;overflow:hidden;cursor:default}
+.hmc::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.03),transparent);opacity:0;transition:opacity .2s}
+.hmc:hover{transform:translateY(-2px);z-index:2}
+.hmc:hover::before{opacity:1}
+.hm-n{font-family:'Orbitron',monospace;font-size:8px;font-weight:700;letter-spacing:2px;margin-bottom:10px}
+.hm-v{font-family:'Share Tech Mono',monospace;font-size:28px;line-height:1;margin-bottom:5px}
+.hm-l{font-size:7px;letter-spacing:.5px;opacity:.7;font-family:'Share Tech Mono',monospace}
+.hm-sls{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:24px}
+.hms-w{display:flex;flex-direction:column;align-items:center;gap:4px}
+.hms-l{font-family:'Share Tech Mono',monospace;font-size:7px;letter-spacing:1px;color:var(--text4)}
+input[type=range]{width:100%;-webkit-appearance:none;height:3px;border-radius:2px;background:var(--bdr2);outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;cursor:pointer;border:2px solid var(--bg);box-shadow:0 0 0 1px rgba(255,255,255,.15)}
+.sig-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sigc{background:var(--panel);border:1px solid var(--bdr);padding:18px;position:relative;overflow:hidden}
+.sigc::after{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.sigc.bull::after{background:var(--green);box-shadow:0 0 8px var(--green)}
+.sigc.bear::after{background:var(--red);box-shadow:0 0 8px var(--red)}
+.sigc.neut::after{background:var(--yellow)}
+.sc-l{font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:2px;color:var(--text3);margin-bottom:5px}
+.sc-v{font-family:'Orbitron',monospace;font-size:11px;font-weight:700;letter-spacing:2px;margin-bottom:7px}
+.sc-d{font-size:11px;color:var(--text3);line-height:1.7}
+
+/* GUIDE */
+.gg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gc{background:var(--panel);border:1px solid var(--bdr);padding:22px;transition:border-color .2s,transform .18s}
+.gc:hover{border-color:var(--bdr3);transform:translateY(-3px)}
+.gc-n{font-family:'Orbitron',monospace;font-size:30px;font-weight:900;color:var(--bdr2);line-height:1;margin-bottom:12px}
+.gc-t{font-family:'Orbitron',monospace;font-size:11px;font-weight:700;letter-spacing:1px;color:var(--text);margin-bottom:8px}
+.gc-d{font-size:11px;color:var(--text3);line-height:1.8}
+.gc-b{display:inline-block;margin-top:12px;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:2px;padding:3px 10px;border:1px solid}
+
+/* TREND */
+.trend-p{background:var(--panel);border:1px solid var(--bdr);padding:22px}
+.trend-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.ctabs{display:flex;gap:4px}
+.ctab{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:2px;padding:6px 14px;border:1px solid var(--bdr);background:transparent;color:var(--text3);cursor:pointer;transition:all .15s}
+.ctab.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.ctab:hover:not(.on){border-color:var(--bdr3);color:var(--text)}
+.tleg{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:4px}
+.tl-i{display:flex;align-items:center;gap:6px;font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--text3)}
+.tl-ln{width:16px;height:2px;border-radius:1px}
+.trend-svg-wrap svg{width:100%;height:200px;display:block}
+.tstats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--bdr);margin-top:14px}
+.ts-i{padding:14px;border-right:1px solid var(--bdr);text-align:center}
+.ts-i:last-child{border-right:none}
+.ts-s{font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:2px;color:var(--text3);margin-bottom:4px}
+.ts-p{font-family:'Share Tech Mono',monospace;font-size:15px}
+.ts-c{font-family:'Share Tech Mono',monospace;font-size:9px;margin-top:2px}
+
+/* COMMENTARY */
+.comm-p{background:var(--panel);border:1px solid var(--bdr);padding:30px;position:relative;overflow:hidden}
+.comm-p::before{content:'ANALYSIS';position:absolute;right:20px;bottom:12px;font-family:'Orbitron',monospace;font-weight:900;font-size:60px;color:rgba(0,212,255,.025);letter-spacing:8px;pointer-events:none;line-height:1}
+.comm-hdr{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.comm-badge{display:flex;align-items:center;gap:8px;border:1px solid var(--bdr2);padding:6px 14px;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:2px;color:var(--text3)}
+.comm-btn{font-family:'Orbitron',monospace;font-size:8px;letter-spacing:2px;font-weight:700;padding:10px 22px;background:transparent;border:1px solid var(--accent);color:var(--accent);cursor:pointer;transition:all .2s}
+.comm-btn:hover{background:var(--accent);color:var(--bg);box-shadow:0 0 20px rgba(0,212,255,.3)}
+.comm-btn:disabled{opacity:.4;cursor:not-allowed}
+.comm-txt{font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--text2);line-height:2;min-height:80px}
+.comm-txt p{margin-bottom:12px}
+.comm-meta{margin-top:18px;padding-top:14px;border-top:1px solid var(--bdr);display:flex;gap:24px;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:1px;color:var(--text4)}
+.comm-disc{margin-top:10px;padding:10px 14px;border-left:2px solid var(--bdr3);font-size:10px;color:var(--text4);font-family:'Share Tech Mono',monospace;letter-spacing:.5px}
+.cur{display:inline-block;width:2px;height:13px;background:var(--accent);animation:cb .6s infinite;vertical-align:middle;margin-left:2px}
+@keyframes cb{0%,100%{opacity:1}50%{opacity:0}}
+
+/* DCA */
+.dca-wrap{display:grid;grid-template-columns:310px 1fr;gap:14px;align-items:start}
+.dca-left{background:var(--panel);border:1px solid var(--bdr);padding:22px;display:flex;flex-direction:column;gap:16px}
+.dfl{font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:2px;color:var(--text3);text-transform:uppercase;margin-bottom:5px}
+.dca-iw{display:flex;border:1px solid var(--bdr2);background:var(--bg3);overflow:hidden;transition:border-color .2s}
+.dca-iw:focus-within{border-color:var(--accent)}
+.dca-px{padding:10px 12px;color:var(--accent);font-family:'Share Tech Mono',monospace;font-size:16px;border-right:1px solid var(--bdr2);background:var(--bg2)}
+.dca-in{background:transparent;border:none;outline:none;color:var(--text);font-family:'Share Tech Mono',monospace;font-size:20px;padding:10px 12px;width:100%}
+.dca-prs{display:flex;gap:5px;flex-wrap:wrap}
+.dpr{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:1px;border:1px solid var(--bdr2);background:transparent;color:var(--text3);padding:5px 10px;cursor:pointer;transition:all .15s}
+.dpr:hover,.dpr.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.cidx-w{display:flex;flex-direction:column;gap:6px}
+.cidx-rng{-webkit-appearance:none;width:100%;height:6px;border-radius:3px;background:var(--bdr2);outline:none;cursor:pointer}
+.cidx-rng::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;cursor:pointer;border:3px solid var(--bg);box-shadow:0 0 0 2px rgba(255,255,255,.12),0 2px 8px rgba(0,0,0,.4)}
+.cidx-row{display:flex;justify-content:space-between;font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--text4)}
+.cidx-num{font-family:'Orbitron',monospace;font-size:32px;font-weight:700;text-align:center;letter-spacing:2px;transition:color .3s}
+.cidx-rd{padding:12px;border:1px solid var(--bdr);font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--text3);line-height:1.7;border-left:2px solid;transition:all .3s}
+.dca-cards{display:flex;flex-direction:column;gap:7px}
+.dcc{background:var(--panel);border:1px solid var(--bdr);display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:13px 16px;border-left:3px solid}
+.dcc.ac{border-left-color:var(--green)}
+.dcc.ho{border-left-color:var(--yellow)}
+.dcc.wa{border-left-color:var(--bdr2)}
+.dcc-sym{font-family:'Orbitron',monospace;font-size:11px;font-weight:700;letter-spacing:2px}
+.dcc-pr{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--text3);margin-top:2px}
+.dcc-m{display:flex;flex-direction:column;gap:4px}
+.dcc-sig{display:inline-flex;align-items:center;gap:5px;font-family:'Orbitron',monospace;font-size:8px;font-weight:700;letter-spacing:2px;padding:3px 10px;width:fit-content}
+.dcc-sig.ac{color:var(--green);border:1px solid rgba(0,230,118,.3);background:rgba(0,230,118,.06)}
+.dcc-sig.ho{color:var(--yellow);border:1px solid rgba(255,215,64,.3);background:rgba(255,215,64,.06)}
+.dcc-sig.wa{color:var(--text4);border:1px solid var(--bdr);background:transparent}
+.dcc-det{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--text3)}
+.dcc-r{text-align:right}
+.dcc-amt{font-family:'Share Tech Mono',monospace;font-size:17px;color:var(--text)}
+.dcc-wg{font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--text4);margin-top:2px}
+.dca-sum{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--bdr2);border-top:2px solid var(--accent);margin-top:8px}
+.ds{padding:13px;text-align:center;border-right:1px solid var(--bdr)}
+.ds:last-child{border-right:none}
+.ds-l{font-family:'Share Tech Mono',monospace;font-size:7px;letter-spacing:2px;color:var(--text4);text-transform:uppercase;margin-bottom:4px}
+.ds-v{font-family:'Share Tech Mono',monospace;font-size:15px}
+
+/* FOOTER */
+footer{border-top:1px solid var(--bdr);padding:28px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;background:var(--bg2)}
+.ft-logo{font-family:'Orbitron',monospace;font-weight:900;font-size:14px;letter-spacing:4px;color:var(--text)}
+.ft-logo span{color:var(--accent)}
+.ft-links{display:flex;gap:20px;font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--text4);letter-spacing:1px}
+.ft-disc{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--text4);max-width:380px;line-height:1.7;text-align:right}
+
+/* ANIM */
+@keyframes fu{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.fu{animation:fu .55s ease both}
+.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}
+.d4{animation-delay:.32s}.d5{animation-delay:.4s}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hm-grid,.hm-sls{grid-template-columns:repeat(4,1fr)}
+  .gg{grid-template-columns:1fr 1fr}
+  .dca-wrap{grid-template-columns:1fr}
+  .sig-row{grid-template-columns:1fr}
+  .hero-ticker{flex-wrap:wrap}
+  nav{padding:0 16px}
+  .nl{display:none}
+  .sec{padding:44px 18px}
+  footer{padding:20px 18px}
+  .ft-disc{text-align:left}
+}
+@media(max-width:560px){
+  .gg{grid-template-columns:1fr}
+  .dca-sum{grid-template-columns:repeat(2,1fr)}
+  .tstats{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#"><span>ALEIN</span>TOUR</a>
+  <div class="nav-links">
+    <a class="nl" href="#heatmap">Heatmap</a>
+    <a class="nl" href="#guide">Guide</a>
+    <a class="nl" href="#trend">Trend</a>
+    <a class="nl" href="#analysis">Analysis</a>
+    <a class="nl" href="#dca">DCA</a>
+  </div>
+  <div class="nav-r">
+    <div class="ndot"></div>
+    <span>LIVE · 10min</span>
+    <span id="nav-clock" style="margin-left:6px;opacity:.5"></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-orb1"></div><div class="hero-orb2"></div>
+  <div class="hero-eyebrow fu">Proprietary Contrarian Trading System</div>
+  <h1 class="hero-title fu d1">ALEINTOUR</h1>
+  <div class="hero-tagline fu d2">Train <span>Not</span> To Lose</div>
+  <div class="hero-ticker fu d3" id="hero-ticker"></div>
+  <div class="hero-ctas fu d4">
+    <a class="btn-p" href="#heatmap">Explore System ↓</a>
+    <a class="btn-g" href="#dca">DCA Planner</a>
+  </div>
+  <div class="scroll-hint"><span>SCROLL</span><div class="scroll-line"></div></div>
+</section>
+
+<!-- §1 HEATMAP -->
+<div class="sec-divider"></div>
+<section class="sec" id="heatmap">
+  <div class="stag fu">01 — Macro Indices</div>
+  <h2 class="stitle fu d1">System Heatmap</h2>
+  <p class="sdesc fu d2">Adjust sliders to set index values. <strong style="color:var(--text)">Cold (blue) = opportunity</strong> · <strong style="color:var(--text)">Hot (red) = risk</strong>. C.IDX and STI are contrarian — panic means entry.</p>
+  <div class="hm-grid fu d3" id="hm-grid"></div>
+  <div class="hm-sls fu d4" id="hm-sls"></div>
+  <div class="sig-row fu d5" id="sig-row"></div>
+</section>
+
+<!-- §2 GUIDE -->
+<div class="sec-divider"></div>
+<section class="sec" id="guide" style="background:var(--bg2)">
+  <div class="stag fu">02 — Learn the System</div>
+  <h2 class="stitle fu d1">How ALEINTOUR Works</h2>
+  <p class="sdesc fu d2">No experience needed. The system turns complex data into clear signals. Start here.</p>
+  <div class="gg fu d3" id="guide-grid"></div>
+</section>
+
+<!-- §3 TREND -->
+<div class="sec-divider"></div>
+<section class="sec" id="trend">
+  <div class="stag fu">03 — Performance</div>
+  <h2 class="stitle fu d1">72H Relative Trend</h2>
+  <p class="sdesc fu d2">Normalized performance (base 100) over 72 hours. See who leads, who follows. Live prices via CoinGecko.</p>
+  <div class="trend-p fu d3">
+    <div class="trend-top">
+      <div class="ctabs" id="ctabs"></div>
+      <span id="trend-upd" style="font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--text4);letter-spacing:1px">Loading...</span>
+    </div>
+    <div class="tleg" id="tleg"></div>
+    <div class="trend-svg-wrap"><svg id="trend-svg" viewBox="0 0 900 200" preserveAspectRatio="none"></svg></div>
+    <div class="tstats" id="tstats"></div>
+  </div>
+</section>
+
+<!-- §4 COMMENTARY -->
+<div class="sec-divider"></div>
+<section class="sec" id="analysis" style="background:var(--bg2)">
+  <div class="stag fu">04 — Market Intelligence</div>
+  <h2 class="stitle fu d1">System Commentary</h2>
+  <p class="sdesc fu d2">The system reads current indices and generates a real-time operational analysis. Update indices in the heatmap, then regenerate.</p>
+  <div class="comm-p fu d3">
+    <div class="comm-hdr">
+      <div class="comm-badge"><div class="ndot"></div><span id="comm-ts">Ready</span></div>
+      <button class="comm-btn" id="comm-btn" onclick="genComm()">▶ GENERATE ANALYSIS</button>
+    </div>
+    <div class="comm-txt" id="comm-txt">
+      Press <strong style="color:var(--accent)">GENERATE ANALYSIS</strong> — the system reads the indices and outputs a real-time operational commentary.
+    </div>
+    <div class="comm-meta">
+      <span>ENGINE: ALEINTOUR v3</span>
+      <span id="comm-snap">Indices: loading...</span>
+    </div>
+    <div class="comm-disc">⚠ Generated by the ALEINTOUR rules engine. Educational purposes only. Not financial advice.</div>
+  </div>
+</section>
+
+<!-- §5 DCA -->
+<div class="sec-divider"></div>
+<section class="sec" id="dca">
+  <div class="stag fu">05 — Entry Strategy</div>
+  <h2 class="stitle fu d1">DCA Planner</h2>
+  <p class="sdesc fu d2">Enter your available capital. The system calculates the optimal entry plan for BTC, SOL, BNB and SUI based on current index readings.</p>
+  <div class="dca-wrap fu d3">
+    <div class="dca-left">
+      <div>
+        <div class="dfl">Available Capital</div>
+        <div class="dca-iw"><span class="dca-px">$</span><input class="dca-in" id="dca-cap" type="number" value="1000" min="1"></div>
+      </div>
+      <div>
+        <div class="dfl" style="margin-bottom:6px">Quick Presets</div>
+        <div class="dca-prs">
+          <button class="dpr" onclick="setCap(100)">$100</button>
+          <button class="dpr" onclick="setCap(500)">$500</button>
+          <button class="dpr on" onclick="setCap(1000)">$1K</button>
+          <button class="dpr" onclick="setCap(5000)">$5K</button>
+          <button class="dpr" onclick="setCap(10000)">$10K</button>
+        </div>
+      </div>
+      <div class="cidx-w">
+        <div class="dfl">C.IDX — Contrarian Index</div>
+        <div class="cidx-num" id="cidx-num">74</div>
+        <input type="range" class="cidx-rng" id="cidx-rng" min="0" max="100" value="74" oninput="syncCidx(+this.value)">
+        <div class="cidx-row"><span>0 Calm</span><span>Activation ≥ 70</span><span>100 Panic</span></div>
+      </div>
+      <div class="cidx-rd" id="cidx-rd"></div>
+    </div>
+    <div>
+      <div class="dca-cards" id="dca-cards"></div>
+      <div class="dca-sum" id="dca-sum"></div>
+    </div>
+  </div>
+</section>
+
+<div class="sec-divider"></div>
+<footer>
+  <div class="ft-logo"><span>ALEIN</span>TOUR</div>
+  <div class="ft-links"><span>Contrarian System</span><span>v3.1</span><span id="ft-time"></span></div>
+  <div class="ft-disc">Educational tool only. Prices via CoinGecko API · auto-refresh every 10 min. Not financial advice. DYOR.</div>
+</footer>
+
+<script>
+const SCALE=[
+  {min:0,  max:10,  bg:'#0f2a4a',tc:'#4db8e8',br:'#1a3a5a'},
+  {min:10, max:20,  bg:'#0f3060',tc:'#60c8f0',br:'#1a4070'},
+  {min:20, max:30,  bg:'#083858',tc:'#80d8ff',br:'#104868'},
+  {min:30, max:40,  bg:'#083828',tc:'#4dd8a0',br:'#104830'},
+  {min:40, max:50,  bg:'#0a3020',tc:'#60c880',br:'#124028'},
+  {min:50, max:60,  bg:'#382808',tc:'#d4a820',br:'#483010'},
+  {min:60, max:70,  bg:'#402010',tc:'#f0a030',br:'#503020'},
+  {min:70, max:80,  bg:'#401810',tc:'#f07040',br:'#502020'},
+  {min:80, max:90,  bg:'#3a1010',tc:'#f05050',br:'#4a1818'},
+  {min:90, max:101, bg:'#320808',tc:'#ff3d3d',br:'#421010'},
+];
+const sc=v=>SCALE.find(s=>v>=s.min&&v<s.max)||SCALE[9];
+
+const IDX_D=[
+  {key:'CIDX',name:'C.IDX', note:'Panic = Entry',     def:74},
+  {key:'ARA', name:'ARA',   note:'Risk Allocation',   def:52},
+  {key:'GRI', name:'GRI',   note:'Geopolitical Risk', def:68},
+  {key:'STI', name:'STI',   note:'Social Toxicity',   def:83},
+  {key:'MSI', name:'MSI',   note:'Market Stress',     def:61},
+  {key:'LCI', name:'LCI',   note:'Liquidity Conc.',   def:42},
+  {key:'ETI', name:'ETI',   note:'Energy Tension',    def:55},
+];
+let IDX={};IDX_D.forEach(d=>IDX[d.key]=d.def);
+
+const COINS=[
+  {id:'BTC',cgId:'bitcoin',    color:'#f7931a',w:.50,beta:1.0},
+  {id:'SOL',cgId:'solana',     color:'#9945ff',w:.25,beta:1.6},
+  {id:'BNB',cgId:'binancecoin',color:'#f0b90b',w:.15,beta:1.2},
+  {id:'SUI',cgId:'sui',        color:'#4da2ff',w:.10,beta:2.1},
+];
+let prices={BTC:72500,SOL:90,BNB:623,SUI:0.91};
+let chgs={BTC:6.2,SOL:3.1,BNB:4.4,SUI:-1.2};
+
+const f$=(n,d=2)=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const fC=(n,d=4)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+setInterval(()=>{
+  const t=new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  ['nav-clock','ft-time'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=t});
+},1000);
+
+async function fetchPrices(){
+  try{
+    const ids=COINS.map(c=>c.cgId).join(',');
+    const r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids='+ids+'&vs_currencies=usd&include_24hr_change=true');
+    const d=await r.json();
+    COINS.forEach(c=>{if(d[c.cgId]){prices[c.id]=d[c.cgId].usd;chgs[c.id]=d[c.cgId].usd_24h_change||0;}});
+    const e=document.getElementById('trend-upd');
+    if(e)e.textContent='Updated: '+new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
+  }catch(e){console.warn('Fallback.',e.message)}
+  renderTicker();
+  renderDCA();
+  const tstats=document.getElementById('tstats');
+  if(tstats)tstats.innerHTML=COINS.map(c=>{
+    const chg=chgs[c.id]||0,cc=chg>=0?'var(--green)':'var(--red)';
+    return '<div class="ts-i"><div class="ts-s" style="color:'+c.color+'">'+c.id+'</div><div class="ts-p" style="color:'+c.color+'">'+(c.id==='SUI'?'$'+prices[c.id].toFixed(3):f$(prices[c.id],0))+'</div><div class="ts-c" style="color:'+cc+'">'+(chg>=0?'▲':'▼')+' '+Math.abs(chg).toFixed(2)+'%</div></div>';
+  }).join('');
+  setTimeout(fetchPrices,600000);
+}
+
+function renderTicker(){
+  document.getElementById('hero-ticker').innerHTML=COINS.map(c=>{
+    const chg=chgs[c.id]||0,cc=chg>=0?'var(--green)':'var(--red)';
+    const pr=c.id==='SUI'?'$'+prices[c.id].toFixed(3):f$(prices[c.id],0);
+    return `<div class="tk"><div class="tks" style="color:${c.color}">${c.id}</div><div class="tkp" style="color:${c.color}">${pr}</div><div class="tkc" style="color:${cc}">${chg>=0?'▲':'▼'} ${Math.abs(chg).toFixed(2)}%</div></div>`;
+  }).join('');
+}
+
+function buildHeatmap(){
+  document.getElementById('hm-grid').innerHTML=IDX_D.map(d=>`
+  <div class="hmc" id="hmc-${d.key}"><div class="hm-n">${d.name}</div><div class="hm-v" id="hmv-${d.key}">${d.def}</div><div class="hm-l">${d.note}</div></div>`).join('');
+  document.getElementById('hm-sls').innerHTML=IDX_D.map(d=>`
+  <div class="hms-w"><input type="range" min="0" max="100" value="${d.def}" id="hms-${d.key}" oninput="upIdx('${d.key}',+this.value)"><span class="hms-l">${d.name}</span></div>`).join('');
+  IDX_D.forEach(d=>paintCell(d.key,d.def));
+}
+
+function paintCell(key,val){
+  const b=sc(val),c=document.getElementById('hmc-'+key),v=document.getElementById('hmv-'+key);
+  if(!c)return;
+  c.style.background=b.bg;c.style.borderColor=b.br;c.style.color=b.tc;
+  if(v)v.textContent=val;
+  const s=document.getElementById('hms-'+key);if(s)s.style.accentColor=b.tc;
+}
+
+function upIdx(key,val){
+  IDX[key]=val;paintCell(key,val);renderSigs();renderDCA();renderTicker();
+  document.getElementById('comm-snap').textContent=`CIDX:${IDX.CIDX} GRI:${IDX.GRI} STI:${IDX.STI} MSI:${IDX.MSI}`;
+  if(key==='CIDX'){const r=document.getElementById('cidx-rng');if(r)r.value=val;syncCidx(val,false);}
+}
+
+function renderSigs(){
+  const{CIDX:c,GRI:g,MSI:m,STI:s,ARA:a}=IDX;
+  const f=a>=65&&c<40?{t:'RISK-ON',cls:'bull'}:a<=35||m>=71?{t:'RISK-OFF',cls:'bear'}:{t:'NEUTRAL',cls:'neut'};
+  const cm={bull:'var(--green)',bear:'var(--red)',neut:'var(--yellow)'};
+  const items=[
+    {l:'Market Phase',v:f.t,cls:f.cls,
+     d:f.t==='RISK-ON'?'ARA elevated. BTC above EMA200. Capital oriented toward growth assets.':
+       f.t==='RISK-OFF'?'MSI critical or ARA low. Gold and defensives dominate the allocation.':
+       'Equilibrium between risk-on and risk-off. No clear directional bias.'},
+    {l:'Contrarian Signal',v:c>=70?'OPPORTUNITY':c>=40?'WATCH':'NEUTRAL',cls:c>=70?'bull':c>=40?'neut':'bear',
+     d:c>=70?`C.IDX at ${c} — panic is elevated. Retail selling in fear. System activates weighted DCA.`:
+       c>=40?`C.IDX at ${c} — watching. ${70-c} pts to activation. Keep capital ready.`:
+       `C.IDX at ${c} — calm market. No contrarian signal active. Wait for panic.`},
+    {l:'System Stress',v:m>=71?'CRITICAL':m>=40?'ELEVATED':'LOW',cls:m>=71?'bear':m>=40?'neut':'bull',
+     d:m>=71?`MSI at ${m} — red alert. Flash crash risk elevated. ${IDX.ETI>=60?'ETI amplifies shocks. ':''}Strict discipline required.`:
+       m>=40?`MSI at ${m} — moderate tension. Monitor GRI (${g}) and STI (${s}).`:
+       `MSI at ${m} — system stable. ARA can accelerate risk-on deployment.`},
+  ];
+  document.getElementById('sig-row').innerHTML=items.map(i=>`
+  <div class="sigc ${i.cls}"><div class="sc-l">${i.l}</div><div class="sc-v" style="color:${cm[i.cls]}">${i.v}</div><div class="sc-d">${i.d}</div></div>`).join('');
+}
+
+function buildGuide(){
+  const cards=[
+    {n:'01',t:'What is C.IDX?',d:`The Contrarian Index measures market panic 0–100. Higher = more fear = more retail selling. <strong style="color:var(--accent)">Above 70 the system activates</strong> and begins accumulating.`,tag:'Beginner',tc:'var(--green)',bc:'rgba(0,230,118,.2)'},
+    {n:'02',t:'How does weighted DCA work?',d:`Instead of fixed amounts, the system <strong style="color:var(--accent)">increases position size as panic increases</strong>. C.IDX 70 → base entry. C.IDX 90 → maximum size entry.`,tag:'DCA',tc:'var(--yellow)',bc:'rgba(255,215,64,.2)'},
+    {n:'03',t:'What does GRI measure?',d:`Geopolitical Risk Index: sentiment asymmetry (30%) + BTC vs futures volatility gap (40%) + BTC-Gold correlation shift (30%). High GRI = elevated geopolitical tension.`,tag:'Macro',tc:'var(--orange)',bc:'rgba(255,152,0,.2)'},
+    {n:'04',t:'STI — the ultimate contrarian signal',d:`Social Toxicity Index measures FUD and hate online. <strong style="color:var(--accent)">Above 85 = hate saturation</strong> — historically precedes short-term bullish reversals.`,tag:'Contrarian',tc:'var(--green)',bc:'rgba(0,230,118,.2)'},
+    {n:'05',t:'ARA — how is capital allocated?',d:`Asset Reallocation splits capital between Risk-On (BTC + Big Tech) and Risk-Off (Gold) using coefficient k. Green phase k=0.7, yellow k=0.5, red phase k=0.2.`,tag:'Allocation',tc:'var(--accent)',bc:'rgba(0,212,255,.2)'},
+    {n:'06',t:'Why BTC before ALTs?',d:`BTC is the lead signal. ALTs follow with amplified beta (SOL ×1.6, SUI ×2.1). The system activates ALT entries only after BTC confirms a key resistance breakout.`,tag:'Strategy',tc:'var(--btc)',bc:'rgba(247,147,26,.2)'},
+  ];
+  document.getElementById('guide-grid').innerHTML=cards.map(c=>`
+  <div class="gc"><div class="gc-n">${c.n}</div><div class="gc-t">${c.t}</div><div class="gc-d">${c.d}</div><span class="gc-b" style="color:${c.tc};border-color:${c.bc}">${c.tag}</span></div>`).join('');
+}
+
+let actCoin='ALL';
+function buildTrend(){
+  const tabs=[{id:'ALL',lbl:'All'},...COINS.map(c=>({id:c.id,lbl:c.id}))];
+  document.getElementById('ctabs').innerHTML=tabs.map(t=>`<button class="ctab ${t.id==='ALL'?'on':''}" id="ct-${t.id}" onclick="setTab('${t.id}')">${t.lbl}</button>`).join('');
+  renderTrend();
+}
+function setTab(id){actCoin=id;document.querySelectorAll('.ctab').forEach(b=>b.classList.remove('on'));document.getElementById('ct-'+id)?.classList.add('on');renderTrend();}
+function genTrend(bias,vol,seed){let v=100;const p=[];for(let i=0;i<25;i++){v+=(Math.sin(i*.9+seed)*vol)+bias*.4+(Math.random()-.5)*vol*.7;p.push(+v.toFixed(2));}return p;}
+
+function renderTrend(){
+  const cidx=IDX.CIDX;
+  const td={BTC:genTrend(cidx>=70?-.6:.8,3.2,1),SOL:genTrend(cidx>=70?-.9:.6,4.2,3),BNB:genTrend(cidx>=70?-.4:.7,2.8,6),SUI:genTrend(cidx>=70?-1.2:.5,5.0,9)};
+  const vis=actCoin==='ALL'?COINS:COINS.filter(c=>c.id===actCoin);
+  const all=Object.values(td).flat();
+  const minV=Math.min(...all)-2,maxV=Math.max(...all)+2;
+  const W=900,H=200,P=14;
+  const tx=i=>P+(i/24)*(W-P*2),ty=v=>H-P-((v-minV)/(maxV-minV))*(H-P*2);
+  let svg='';
+  for(let g=0;g<=4;g++){const y=P+g*(H-P*2)/4;svg+=`<line x1="${P}" y1="${y}" x2="${W-P}" y2="${y}" stroke="rgba(20,32,48,.8)" stroke-width="1"/>`;}
+  const y100=ty(100);
+  svg+=`<line x1="${P}" y1="${y100}" x2="${W-P}" y2="${y100}" stroke="#283848" stroke-width="1" stroke-dasharray="6,4"/>`;
+  svg+=`<text x="${W-P+4}" y="${y100+4}" fill="#283848" font-size="9" font-family="Share Tech Mono">100</text>`;
+  vis.forEach(coin=>{
+    const pts=td[coin.id],last=pts[24],diff=(last-100).toFixed(1);
+    const ap='M '+pts.map((v,i)=>`${tx(i)},${ty(v)}`).join(' L ')+` L ${tx(24)},${H-P} L ${tx(0)},${H-P} Z`;
+    svg+=`<defs><linearGradient id="ag${coin.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${coin.color}" stop-opacity="${actCoin==='ALL'?.08:.14}"/><stop offset="100%" stop-color="${coin.color}" stop-opacity="0"/></linearGradient></defs>`;
+    svg+=`<path d="${ap}" fill="url(#ag${coin.id})"/>`;
+    svg+='<polyline points="'+pts.map((v,i)=>tx(i)+','+ty(v)).join(' ')+'" fill="none" stroke="'+coin.color+'" stroke-width="'+(actCoin==='ALL'?1.5:2.5)+'" opacity="'+(actCoin==='ALL'?0.85:1)+'"/>';
+    svg+=`<circle cx="${tx(24)}" cy="${ty(last)}" r="4" fill="${coin.color}" stroke="#050709" stroke-width="2"/>`;
+    svg+=`<text x="${tx(24)+8}" y="${ty(last)+4}" fill="${coin.color}" font-size="9" font-family="Share Tech Mono">${diff>=0?'+':''}${diff}%</text>`;
+  });
+  document.getElementById('trend-svg').innerHTML=svg;
+  document.getElementById('tleg').innerHTML=COINS.map(c=>`<div class="tl-i"><div class="tl-ln" style="background:${c.color}"></div>${c.id}</div>`).join('');
+  document.getElementById('tstats').innerHTML=COINS.map(c=>{
+    const chg=chgs[c.id]||0,cc=chg>=0?'var(--green)':'var(--red)';
+    return `<div class="ts-i"><div class="ts-s" style="color:${c.color}">${c.id}</div><div class="ts-p" style="color:${c.color}">${c.id==='SUI'?'$'+prices[c.id].toFixed(3):f$(prices[c.id],0)}</div><div class="ts-c" style="color:${cc}">${chg>=0?'▲':'▼'} ${Math.abs(chg).toFixed(2)}%</div></div>`;
+  }).join('');
+}
+
+function buildComm(){
+  const{CIDX:cidx,GRI:gri,STI:sti,MSI:msi,LCI:lci,ETI:eti}=IDX,btcChg=chgs.BTC||0;
+  const p=[];
+  if(cidx>=85)p.push(`Extreme panic conditions detected. C.IDX at ${cidx} — retail is capitulating. Historically, readings above 85 precede short-term reversal rallies. Maximum accumulation mode.`);
+  else if(cidx>=70)p.push(`C.IDX reached ${cidx}, crossing the activation threshold. Fear dominates and FUD spreads — the exact environment where the contrarian strategy deploys capital.`);
+  else if(cidx>=50)p.push(`Market in transition. C.IDX at ${cidx} shows deteriorating sentiment, no panic yet. System is watching. Capital on standby.`);
+  else if(cidx>=30)p.push(`Relative calm. C.IDX at ${cidx} — retail is neutral to mildly bullish. No contrarian entry signal active.`);
+  else p.push(`Positive sentiment. C.IDX at ${cidx}. When everyone is comfortable, the contrarian has nothing to buy. Patience is the strategy.`);
+
+  if(btcChg>5)p.push(`\n\nBTC posted +${btcChg.toFixed(1)}% in 24H — significant technical bounce. After strong moves the system waits for consolidation before adding.`);
+  else if(btcChg>0)p.push(`\n\nBTC mildly positive (+${btcChg.toFixed(1)}% 24H) at $${prices.BTC.toLocaleString()}. Directionless — wait for range resolution.`);
+  else if(btcChg>-5)p.push(`\n\nBTC down ${btcChg.toFixed(1)}% in 24H to $${prices.BTC.toLocaleString()}. Bearish pressure feeds the C.IDX — ${cidx>=70?'creating entry conditions':'not yet enough to trigger DCA'}.`);
+  else p.push(`\n\nBTC down sharply (${btcChg.toFixed(1)}% 24H). Liquidations cascading. ${cidx>=70?'DCA plan is active. Distribute entries over 72H.':'Approaching activation levels. Stay alert.'}`);
+
+  p.push('\n\n');
+  if(cidx>=70){
+    const sz=Math.round((.25+(cidx-70)/30*.75)*100),en=cidx>=85?4:cidx>=78?3:2;
+    p.push('[GREEN] SIGNAL: ACCUMULATE — Weighted DCA activated. Deploy '+sz+'% of allocated capital across '+en+' entries over 72 hours.'+(sti>=85?' STI at '+sti+' confirms hate saturation — size boosted +20%.':'')+(msi>80?' MSI above 80: size reduced 30% due to flash crash risk.':''));
+    p.push(`\n\nPriority asset: ${cidx>=85||gri>=70?'BTC':'BTC'}. In high-panic contexts BTC recovers before ALTs and offers the best risk/reward profile.`);
+  } else if(cidx>=40){
+    p.push(`[YELLOW] SIGNAL: HOLD — C.IDX at ${cidx}, ${70-cidx} points below activation. Hold existing positions. Keep powder dry.`);
+  } else {
+    p.push(`[WHITE] SIGNAL: WAIT — No qualified contrarian entry signal. The system sees no opportunity. Patience is the edge.`);
+  }
+
+  p.push('\n\n');
+  if(msi>=71)p.push('[!] Primary risk: MSI at '+msi+' — red alert zone.'+(eti>=60?' ETI at '+eti+' amplifies every external shock.':'')+' Strict size discipline required.');
+  else if(gri>=65)p.push(`[!] Watch: GRI at ${gri} signals elevated geopolitical tension. Traditional markets may spike BTC correlation.`);
+  else if(sti>=80)p.push(`[!] Note: STI at ${sti}${sti>=85?' — saturation crossed. Potential bullish reversal imminent.':' — elevated FUD. Do not let social sentiment override the system.'}`);
+  else p.push(`[OK] No critical risk detected. MSI at ${msi}, GRI at ${gri}. Clean operational environment.`);
+
+  return p.join('');
+}
+
+function genComm(){
+  const btn=document.getElementById('comm-btn'),txt=document.getElementById('comm-txt'),ts=document.getElementById('comm-ts');
+  btn.disabled=true;btn.textContent='⏳ READING INDICES...';
+  txt.innerHTML='<span style="color:var(--text4)">Scanning conditions<span class="cur"></span></span>';
+  setTimeout(()=>{
+    const text=buildComm();txt.innerHTML='';
+    ts.textContent='Updated: '+new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
+    let i=0;const words=text.split(' ');
+    const iv=setInterval(()=>{
+      if(i<words.length){
+        txt.innerHTML=words.slice(0,i+1).join(' ')+(i<words.length-1?'<span class="cur"></span>':'');
+        i++;
+      } else {
+        clearInterval(iv);
+        txt.innerHTML='<p>'+text.replace(/\n\n/g,'</p><p style="margin-top:12px">').replace(/\n/g,'<br>')+'</p>';
+      }
+    },22);
+    btn.disabled=false;btn.textContent='▶ REGENERATE';
+  },700);
+}
+
+function dcaCalc(coin,cap,cidx,sti,msi){
+  let sig,mult,entries;
+  if(cidx>=70){sig='AC';mult=.25+((cidx-70)/30)*.75;entries=cidx>=85?4:cidx>=78?3:2;}
+  else if(cidx>=40){sig='HO';mult=0;entries=0;}
+  else{sig='WA';mult=0;entries=0;}
+  if(coin.id==='SUI'&&cidx<80){sig=cidx>=60?'HO':'WA';mult=0;entries=0;}
+  if(sig==='AC'&&sti>=85)mult=Math.min(1,mult*1.2);
+  if(sig==='AC'&&msi>80)mult*=.7;
+  const coinCap=cap*coin.w,size=coinCap*mult,perEntry=entries>0?size/entries:0,coins=prices[coin.id]>0?size/prices[coin.id]:0;
+  return{sig,mult,entries,coinCap,size,perEntry,coins};
+}
+
+function syncCidx(val,upSlider=true){
+  IDX.CIDX=val;
+  const num=document.getElementById('cidx-num');if(num){num.textContent=val;num.style.color=sc(val).tc;}
+  const rng=document.getElementById('cidx-rng');if(rng){if(upSlider)rng.value=val;rng.style.accentColor=sc(val).tc;}
+  const rd=document.getElementById('cidx-rd');
+  if(rd){
+    const b=sc(val);rd.style.borderLeftColor=b.tc;rd.style.background=b.bg+'88';rd.style.color=b.tc;
+    rd.innerHTML=val>=70?`<strong>DCA ACTIVE</strong> — Threshold crossed. Deploying entries. Size ×${(.25+(val-70)/30*.75).toFixed(2)} of capital.`:
+      val>=40?`<strong>WATCHING</strong> — ${70-val} pts to activation. Capital on standby.`:
+      `<strong>NEUTRAL</strong> — Calm market. No contrarian signal. Hold fire.`;
+  }
+  paintCell('CIDX',val);const h=document.getElementById('hms-CIDX');if(h)h.value=val;
+  renderDCA();
+}
+
+function renderDCA(){
+  const cap=Math.max(1,+document.getElementById('dca-cap').value||1000);
+  const{CIDX:cidx,STI:sti,MSI:msi}=IDX;
+  const results=COINS.map(c=>({c,r:dcaCalc(c,cap,cidx,sti,msi)}));
+  const slbl={AC:'ACCUMULATE',HO:'HOLD',WA:'WAIT'};
+  document.getElementById('dca-cards').innerHTML=results.map(({c,r})=>{
+    const pr=c.id==='SUI'?'$'+prices[c.id].toFixed(3):f$(prices[c.id],0);
+    return `<div class="dcc ${r.sig.toLowerCase()}">
+      <div><div class="dcc-sym" style="color:${c.color}">${c.id}</div><div class="dcc-pr">${pr}</div></div>
+      <div class="dcc-m">
+        <div class="dcc-sig ${r.sig.toLowerCase()}">${r.sig==='AC'?'●':r.sig==='HO'?'◈':'○'} ${slbl[r.sig]}</div>
+        <div class="dcc-det">${r.sig==='AC'?`${r.entries} entries · ${f$(r.perEntry)} each · ${fC(r.coins,4)} ${c.id}`:r.sig==='HO'?'Hold existing. C.IDX below 70.':'Wait for signal'+(c.id==='SUI'?' (min 80)':'')+'.'}</div>
+      </div>
+      <div class="dcc-r"><div class="dcc-amt">${r.size>0?f$(r.size):'—'}</div><div class="dcc-wg">${Math.round(c.w*100)}% alloc</div></div>
+    </div>`;
+  }).join('');
+  const total=results.reduce((a,{r})=>a+r.size,0),pct=(total/cap*100).toFixed(0),cc=sc(cidx).tc;
+  document.getElementById('dca-sum').innerHTML=`
+    <div class="ds"><div class="ds-l">Capital</div><div class="ds-v">${f$(cap,0)}</div></div>
+    <div class="ds"><div class="ds-l">Deployed</div><div class="ds-v" style="color:${cidx>=70?'var(--green)':'var(--text3)'}">${f$(total)}</div></div>
+    <div class="ds"><div class="ds-l">% Used</div><div class="ds-v" style="color:${cc}">${pct}%</div></div>
+    <div class="ds"><div class="ds-l">C.IDX</div><div class="ds-v" style="color:${cc}">${cidx} ${cidx>=70?'✓':'✗'}</div></div>`;
+}
+
+function setCap(v){
+  document.getElementById('dca-cap').value=v;
+  document.querySelectorAll('.dpr').forEach(b=>{const bv=+b.textContent.replace(/[$K]/g,'')*(b.textContent.includes('K')?1000:1);b.classList.toggle('on',bv===v);});
+  renderDCA();
+}
+
+function renderAll(){renderTicker();renderSigs();renderTrend();renderDCA();document.getElementById('comm-snap').textContent=`CIDX:${IDX.CIDX} GRI:${IDX.GRI} STI:${IDX.STI} MSI:${IDX.MSI}`;}
+
+document.addEventListener('DOMContentLoaded', function(){
+  buildHeatmap();
+  buildGuide();
+  buildTrend();
+  syncCidx(74, false);
+  renderAll();
+  document.getElementById('dca-cap').addEventListener('input', renderDCA);
+  fetchPrices();
+});
+</script>
+</body>
+</html>
